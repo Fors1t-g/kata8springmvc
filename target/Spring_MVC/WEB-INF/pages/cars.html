@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Cars</title>
+    <style>
+        table { border-collapse: collapse; width: 600px; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+        th { background: #f6f6f6; }
+        caption { text-align: left; font-weight: bold; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+<h1>Список машин</h1>
+
+<form method="get" th:action="@{/cars}">
+    <label>Сколько машин показать:
+        <input type="number" name="count" min="1" step="1" th:value="${count}">
+    </label>
+    <button type="submit">Показать</button>
+</form>
+
+<table>
+    <caption th:text="${count} != null ? 'Показаны первые ' + count + ' (или все)' : 'Показаны все'"></caption>
+
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Модель</th>
+        <th>Цвет</th>
+        <th>Год</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="car, idx : ${cars}">
+        <td th:text="${idx.index + 1}"></td>
+        <td th:text="${car.model}"></td>
+        <td th:text="${car.color}"></td>
+        <td th:text="${car.year}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(cars)}">
+        <td colspan="4" style="text-align:center; color:#888;">Нет данных</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
